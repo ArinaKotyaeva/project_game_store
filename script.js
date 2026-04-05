@@ -10,7 +10,21 @@ document.querySelectorAll(".catalog-item").forEach((item) => {
     products.push(product);
 });
 
+const CART_STORAGE_KEY = "cart";
+
 let cart = [];
+
+const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+if (savedCart) {
+    try {
+        const parsed = JSON.parse(savedCart);
+        if (Array.isArray(parsed)) {
+            cart = parsed;
+        }
+    } catch {
+        /* ignore invalid JSON */
+    }
+}
 
 const cartList = document.querySelector("#cart-items");
 const cartTotal = document.querySelector("#cart-total");
@@ -20,6 +34,10 @@ const filterSelect = document.querySelector("#category-filter");
 
 
 const calculateTotal = () => cart.reduce((sum, item) => sum + item.price, 0);
+
+const persistCart = () => {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+};
 
 const renderCart = () => {
     cartList.innerHTML = "";
@@ -42,6 +60,8 @@ const renderCart = () => {
 
     const total = calculateTotal();
     cartTotal.textContent = `Итого: ${total} ₽`;
+
+    persistCart();
 };
 
 
