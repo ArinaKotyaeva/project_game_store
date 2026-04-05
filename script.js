@@ -22,7 +22,7 @@ if (savedCart) {
             cart = parsed;
         }
     } catch {
-        /* ignore invalid JSON */
+
     }
 }
 
