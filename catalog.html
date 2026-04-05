@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Магазин настольных игр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+        </ul>
+    </nav>
+    
+    <hr>
+    <main>
+        <h1>Каталог</h1>
+
+        <section id="catalog-controls">
+            <h2>Фильтр товаров</h2>
+            <label for="category-filter">Категория:</label>
+            <select id="category-filter">
+                <option value="all">Все</option>
+                <option value="strategy">Стратегия</option>
+                <option value="classic">Классика</option>
+            </select>
+        </section>
+
+        <section id="products">
+            <div class="catalog-item" data-id="game1" data-name="Монополия" data-price="1999" data-category="strategy">
+                <img src="img/game1.jpg" alt="Монополия" width="200" height="200">
+                <p><a href="game1.html">Монополия</a></p>
+                <p class="product-price">1999 ₽</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </div>
+            
+            <div class="catalog-item" data-id="game2" data-name="Шашки" data-price="999" data-category="classic">
+                <img src="img/game2.jpg" alt="Шашки" width="200" height="200">
+                <p><a href="game2.html">Шашки</a></p>
+                <p class="product-price">999 ₽</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </div>
+            
+            <div class="catalog-item" data-id="game3" data-name="Шахматы" data-price="1499" data-category="classic">
+                <img src="img/game3.jpg" alt="Шахматы" width="200" height="200">
+                <p><a href="game3.html">Шахматы</a></p>
+                <p class="product-price">1499 ₽</p>
+                <button class="add-to-cart">Добавить в корзину</button>
+            </div>
+        </section>
+
+        <section id="cart">
+            <h2>Корзина</h2>
+            <ul id="cart-items"></ul>
+            <p id="cart-total">Итого: 0 ₽</p>
+            <button id="clear-cart">Очистить корзину</button>
+            <button id="pay-button">Оплатить</button>
+        </section>
+    </main>
+    
+    <hr>
+
+    <footer>
+        <p>&copy; Все права защищены</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
